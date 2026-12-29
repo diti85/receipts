@@ -1,5 +1,7 @@
 # Receipts
 
+[![CI](https://github.com/diti85/receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/diti85/receipts/actions/workflows/ci.yml)
+
 Receipts checks what an AI says about a document. It keeps a claim only if the document really says it.
 
 <p>
