@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipts: keep an AI's claim only if the source says it</title>
+<meta name="description" content="Paste a document and what a model said about it. Receipts checks every quote, number and date against the source, in your browser.">
+<meta name="theme-color" content="#0b1d18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1d18'/%3E%3Cpath d='M8 5h16v21l-2.7-2.4L18.7 26 16 23.6 13.3 26l-2.6-2.4L8 26z' fill='%23eee7d8'/%3E%3Cpath d='M12 14l3 3 5.5-6.5' fill='none' stroke='%230b1d18' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <header class="intro">
+    <div class="bar">
+      <a class="name" href="#sample=1">Receipts</a>
+      <a class="repo" href="https://github.com/diti85/receipts">View on GitHub</a>
+    </div>
+    <h1>Keep an AI's claim only if the source says it.</h1>
+    <p class="lede">Ask a model for the exact words behind each fact. Receipts looks those words up in the document, and catches the ones that were changed or made up.</p>
+  </header>
+
+  <section class="summary" aria-label="Summary">
+    <div class="slot" aria-hidden="true"></div>
+    <div class="paper" id="receipt" aria-live="polite"></div>
+  </section>
+
+  <nav class="picker" aria-label="Choose a document">
+    <div class="tabs" id="tabs"></div>
+    <p class="quiet">Runs in your browser. Nothing is sent anywhere.</p>
+  </nav>
+
+  <section class="own" id="own" aria-label="Your document and claims" hidden>
+    <div class="field">
+      <label for="own-source">Document</label>
+      <textarea id="own-source" spellcheck="false" placeholder="Paste the document here"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-head">
+        <span class="label" id="own-label">Claims</span>
+        <div class="switch" role="group" aria-label="How to enter claims">
+          <button type="button" id="as-form" aria-pressed="true">Form</button>
+          <button type="button" id="as-json" aria-pressed="false">JSON</button>
+        </div>
+      </div>
+      <div id="own-form">
+        <div id="rows"></div>
+        <div class="actions">
+          <button type="button" class="button" id="add">Add a claim</button>
+          <button type="button" class="button plain" id="clear">Clear everything</button>
+        </div>
+      </div>
+      <div id="own-json" hidden>
+        <textarea id="json" spellcheck="false" aria-labelledby="own-label"></textarea>
+        <p class="error" id="json-error" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="tool">
+    <section class="document" id="document" aria-labelledby="doc-title">
+      <div class="doc-head">
+        <h2 id="doc-title">The document</h2>
+        <button type="button" class="button plain" id="doc-toggle" aria-expanded="false" aria-controls="doc-body">Show</button>
+      </div>
+      <div class="doc-body" id="doc-body" tabindex="0" role="group" aria-labelledby="doc-title"></div>
+    </section>
+    <section class="claims" aria-labelledby="claims-title">
+      <div class="claims-head">
+        <h2 id="claims-title">What the model said</h2>
+        <p id="claims-hint">Edit any quote and it is checked again.</p>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol>
+      <li><b>Ask for quotes.</b> Tell the model to return, with each fact, the exact words of the document that state it.</li>
+      <li><b>Check the words.</b> Receipts finds each quote in the source. If a word was changed, it shows which one.</li>
+      <li><b>Check the values.</b> Numbers and dates in the claim must appear in the quote too. Keep what is backed.</li>
+    </ol>
+    <div class="install">
+      <code id="install">pip install git+https://github.com/diti85/receipts</code>
+      <button type="button" class="button" id="copy">Copy</button>
+    </div>
+    <p class="note">No model calls and no network. Python and JavaScript, no dependencies, MIT license. A backed quote proves the words are in the source, not that the claim follows from them.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/diti85/receipts">Code and documentation on GitHub</a>
+    <span>Built by <a href="https://endritbasha.com">Endrit Basha</a></span>
+  </footer>
+</div>
+<noscript><p class="noscript">The checker is written in JavaScript, so this page needs it turned on.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-receipts"
+version = "0.1.0"
+description = "Keep an AI's claim only if the source says it. Checks quotes, numbers and dates against the document."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Endrit Basha" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["llm", "citations", "grounding", "extraction", "evals"]
+
+[project.urls]
+Homepage = "https://github.com/diti85/receipts"
+
+[project.scripts]
+receipts = "receipts.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/receipts"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "spec", "SPEC.md", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

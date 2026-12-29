@@ -1,0 +1,17 @@
+# The image at the top of the README. Built with https://github.com/diti85/plates:
+#   plates build docs/plates.toml
+
+out = "img"
+readme_base = "docs/img"
+theme = "lacquer"
+plugins = ["receipt_visual.py"]
+
+[[plate]]
+name = "banner"
+kind = "card"
+kicker = "Python · JavaScript · no model calls"
+title = "Receipts"
+summary = "Keep an AI's claim only if the source says it. Every quote is looked up in the document, word for word, and the numbers and dates are checked against it."
+stats = [["5", "verdicts"], ["127", "shared test cases"], ["0", "dependencies"]]
+cta = "Try it in your browser"
+visual = { kind = "receipt" }

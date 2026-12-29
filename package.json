@@ -1,0 +1,12 @@
+{
+  "name": "llm-receipts",
+  "version": "0.1.0",
+  "description": "Keep an AI's claim only if the source says it.",
+  "type": "module",
+  "exports": "./js/receipts.js",
+  "files": ["js/receipts.js"],
+  "scripts": { "test": "node --test js/test/*.test.js" },
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" }
+}
